@@ -1,0 +1,291 @@
+<?xml version="1.0" ?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  
+  <gazebo reference="right_fixed_hinge_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="left_fixed_hinge_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  
+  <gazebo reference="right_steering_hinge_link">
+    <mu1>10000</mu1>
+    <mu2>100000000</mu2>
+    <kp>1000000</kp>
+    <kd>1e8</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>100.0</maxVel>
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="left_steering_hinge_link">
+    <mu1>10000</mu1>
+    <mu2>100000000</mu2>
+    <kp>1000000</kp>
+    <kd>1e8</kd>
+    <minDepth>0.001</minDepth>
+    <maxVel>100.0</maxVel>
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="front_left_wheel_link">
+    <mu1>0.9</mu1>
+    <mu2>1000000</mu2>
+    <minDepth>0.005</minDepth>
+    <kp>1e8</kp>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="front_right_wheel_link">
+    <mu1>0.9</mu1>
+    <mu2>1000000</mu2>
+    <minDepth>0.005</minDepth>
+    <kp>1e8</kp>
+    <material>Gazebo/Black</material>
+  </gazebo>
+  
+  <gazebo reference="rear_left_wheel_link">
+    <mu1>0.9</mu1>
+    <mu2>1000000</mu2>
+    <minDepth>0.005</minDepth>
+    <kp>1e8</kp>
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="rear_right_wheel_link">
+    <mu1>0.9</mu1>
+    <mu2>1000000</mu2>
+    <minDepth>0.005</minDepth>
+    <kp>1e8</kp>
+    <material>Gazebo/Black</material>
+  </gazebo>  
+
+  <gazebo reference="base_link">
+    <material>Gazebo/White</material>
+  </gazebo>
+
+  <gazebo reference="chair_link">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <gazebo reference="door_link">
+    <material>Gazebo/White</material>
+  </gazebo>
+
+  <gazebo reference="front_rack_link">
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="rear_rack_link">
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="top_rack_link">
+    <material>Gazebo/Black</material>
+  </gazebo>
+
+  <gazebo reference="front_left_emergency_button_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="front_right_emergency_button_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="rear_left_emergency_button_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="rear_right_emergency_button_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="rear_left_light_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="rear_right_light_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="rear_light_bar_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="front_left_head_light_link">
+    <material>Gazebo/White</material>
+  </gazebo>
+
+  <gazebo reference="front_right_head_light_link">
+    <material>Gazebo/White</material>
+  </gazebo>
+
+  <gazebo reference="front_left_turn_light_link">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+
+  <gazebo reference="front_right_turn_light_link">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+
+  <gazebo reference="left_I_link">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+
+  <gazebo reference="right_I_link">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+
+  <gazebo reference="left_blue_outer_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="right_blue_outer_link">
+    <material>Gazebo/Blue</material>
+  </gazebo>
+
+  <gazebo reference="left_antenna_link">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <gazebo reference="right_antenna_link">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+
+  <gazebo reference="rear_left_stop_light_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="rear_right_stop_light_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="front_single_camera_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="left_single_camera_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="right_single_camera_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="IMU_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+
+  <gazebo reference="front_sonar_link">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+
+  <gazebo reference="rear_sonar_link">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+
+  <gazebo reference="stereo_camera_link">
+    <material>Gazebo/Red</material>
+  </gazebo>
+  
+  <gazebo reference="front_single_camera_link">
+    <sensor type="camera" name="front_single_camera_sensor">
+      <update_rate>30.0</update_rate>
+      <camera>
+        <horizontal_fov>1.5707963</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.02</near>
+          <far>300</far>
+        </clip>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.007</stddev>
+        </noise>
+      </camera>
+      <plugin name="front_single_camera_controller" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>front_single_camera</namespace>
+          <remapping>~/image_raw:=image_raw</remapping>
+          <remapping>~/camera_info:=camera_info</remapping>
+        </ros>
+        <camera_name>front_single_camera</camera_name>
+        <frame_name>front_single_camera_link</frame_name>
+        <hack_baseline>0.07</hack_baseline>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="left_single_camera_link">
+    <sensor type="camera" name="left_single_camera_sensor">
+      <update_rate>30.0</update_rate>
+      <camera>
+        <horizontal_fov>1.5707963</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.02</near>
+          <far>300</far>
+        </clip>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.007</stddev>
+        </noise>
+      </camera>
+      <plugin name="left_single_camera_controller" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>left_single_camera</namespace>
+          <remapping>~/image_raw:=image_raw</remapping>
+          <remapping>~/camera_info:=camera_info</remapping>
+        </ros>
+        <camera_name>left_single_camera</camera_name>
+        <frame_name>left_single_camera_link</frame_name>
+        <hack_baseline>0.07</hack_baseline>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  <gazebo reference="right_single_camera_link">
+    <sensor type="camera" name="right_single_camera_sensor">
+      <update_rate>30.0</update_rate>
+      <camera>
+        <horizontal_fov>1.5707963</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.02</near>
+          <far>300</far>
+        </clip>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.007</stddev>
+        </noise>
+      </camera>
+      <plugin name="right_single_camera_controller" filename="libgazebo_ros_camera.so">
+        <ros>
+          <namespace>right_single_camera</namespace>
+          <remapping>~/image_raw:=image_raw</remapping>
+          <remapping>~/camera_info:=camera_info</remapping>
+        </ros>
+        <camera_name>right_single_camera</camera_name>
+        <frame_name>right_single_camera_link</frame_name>
+        <hack_baseline>0.07</hack_baseline>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+  </robot>

@@ -1,0 +1,62 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 30 # 对应之前的 publish_rate
+
+    # 声明所有要使用的控制器
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    left_steering_ctrlr:
+      type: position_controllers/JointGroupPositionController
+
+    right_steering_ctrlr:
+      type: position_controllers/JointGroupPositionController
+
+    left_front_wheel_ctrlr:
+      type: velocity_controllers/JointGroupVelocityController
+
+    right_front_wheel_ctrlr:
+      type: velocity_controllers/JointGroupVelocityController
+
+    left_rear_wheel_ctrlr:
+      type: velocity_controllers/JointGroupVelocityController
+
+    right_rear_wheel_ctrlr:
+      type: velocity_controllers/JointGroupVelocityController
+
+# ==========================================
+# 控制器具体的关节配置
+# ==========================================
+
+left_steering_ctrlr:
+  ros__parameters:
+    joints:
+      - left_steering_hinge_joint
+    # ROS 2 中 PID 通常集成在硬件抽象层或单独的驱动插件中
+    # 简单的 Gazebo 仿真通常不需要在这里显式写 PID
+
+right_steering_ctrlr:
+  ros__parameters:
+    joints:
+      - right_steering_hinge_joint
+
+left_front_wheel_ctrlr:
+  ros__parameters:
+    joints:
+      - front_left_wheel_joint
+
+right_front_wheel_ctrlr:
+  ros__parameters:
+    joints:
+      - front_right_wheel_joint
+
+left_rear_wheel_ctrlr:
+  ros__parameters:
+    joints:
+      - rear_left_wheel_joint
+
+right_rear_wheel_ctrlr:
+  ros__parameters:
+    joints:
+      - rear_right_wheel_joint
+

@@ -1,0 +1,27 @@
+/**: # 使用通配符，确保无论节点在哪个 namespace 都能读到
+  ros__parameters:
+    left_front_wheel:
+      steering_link_name: "front_left_wheel_link"
+      steering_controller_name: "left_steering_ctrlr"
+      axle_controller_name: "left_front_wheel_ctrlr"
+      diameter: 0.59
+
+    right_front_wheel:
+      steering_link_name: "front_right_right_wheel_link"
+      steering_controller_name: "right_steering_ctrlr"
+      axle_controller_name: "right_front_wheel_ctrlr"
+      diameter: 0.59
+
+    left_rear_wheel:
+      link_name: "rear_left_wheel_link"
+      axle_controller_name: "left_rear_wheel_ctrlr"
+      diameter: 0.59
+
+    right_rear_wheel:
+      link_name: "rear_right_wheel_link"
+      axle_controller_name: "right_rear_wheel_ctrlr"
+      diameter: 0.59
+    
+    # 别忘了补充这些控制器需要的全局参数，防止代码里读不到默认值报错
+    cmd_timeout: 0.5
+    publishing_frequency: 30.0

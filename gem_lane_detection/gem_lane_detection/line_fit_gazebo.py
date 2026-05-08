@@ -124,7 +124,43 @@ def line_fit(binary_warped: np.ndarray) -> Optional[Dict]:
         'nonzerox': nonzerox, 'nonzeroy': nonzeroy,
         'out_img': out_img, 'left_lane_inds': left_lane_inds, 'right_lane_inds': right_lane_inds
     }
+def bird_fit(binary_warped: np.ndarray, ret: Optional[Dict]) -> np.ndarray:
+    """
+    可视化鸟瞰图中的车道线拟合结果
+    """
+    if ret is None:
+        return (np.dstack((binary_warped, binary_warped, binary_warped)) * 255).astype('uint8')
 
+    out_img = ret['out_img']
+    left_fit = ret['left_fit']
+    right_fit = ret['right_fit']
+    nonzerox = ret['nonzerox']
+    nonzeroy = ret['nonzeroy']
+    left_lane_inds = ret['left_lane_inds']
+    right_lane_inds = ret['right_lane_inds']
+
+    # 给左右车道线像素上色 (左边红色，右边蓝色)
+    if left_lane_inds is not None and len(left_lane_inds) > 0:
+        out_img[nonzeroy[left_lane_inds], nonzerox[left_lane_inds]] = [255, 0, 0]
+    if right_lane_inds is not None and len(right_lane_inds) > 0:
+        out_img[nonzeroy[right_lane_inds], nonzerox[right_lane_inds]] = [0, 0, 255]
+
+    # 计算多项式曲线的点
+    ploty = np.linspace(0, binary_warped.shape[0]-1, binary_warped.shape[0])
+    
+    if left_fit is not None:
+        left_fitx = left_fit[0]*ploty**2 + left_fit[1]*ploty + left_fit[2]
+        pts_left = np.array([np.transpose(np.vstack([left_fitx, ploty]))])
+        # 画出左车道线 (黄色)
+        cv2.polylines(out_img, np.int32([pts_left]), isClosed=False, color=(0, 255, 255), thickness=4)
+        
+    if right_fit is not None:
+        right_fitx = right_fit[0]*ploty**2 + right_fit[1]*ploty + right_fit[2]
+        pts_right = np.array([np.transpose(np.vstack([right_fitx, ploty]))])
+        # 画出右车道线 (黄色)
+        cv2.polylines(out_img, np.int32([pts_right]), isClosed=False, color=(0, 255, 255), thickness=4)
+
+    return out_img
 def final_viz(undist, left_fit, right_fit, m_inv, detect_stopsign=False, lane_records=[0,0]):
     """
     将拟合结果可视化并投影回原图，同时生成路点（Waypoints）
