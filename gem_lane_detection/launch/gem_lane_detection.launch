@@ -1,0 +1,34 @@
+import os
+from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
+from launch_ros.actions import Node
+
+def generate_launch_description():
+    # 1. 获取包的安装路径
+    pkg_dir = get_package_share_directory('gem_lane_detection')
+
+    # 2. 定义 RViz 配置文件路径
+    # 注意：根据你的旧配置，RViz 文件位于 launch 文件夹下
+    rviz_config_path = os.path.join(pkg_dir, 'launch', 'config.rviz')
+
+    # 3. 创建 Launch 描述
+    return LaunchDescription([
+        
+        # 启动车道线检测节点 
+        # (这里解开了旧版 XML 中被注释掉的部分，因为你需要启动它)
+        Node(
+            package='gem_lane_detection',
+            executable='student_vision', # 必须与 setup.py 注册的名字一致
+            name='lane_detection',
+            output='screen'
+        ),
+
+        # 启动 RViz2 节点
+        Node(
+            package='rviz2',
+            executable='rviz2',
+            name='rviz2',
+            arguments=['-d', rviz_config_path],
+            output='screen'
+        )
+    ])
